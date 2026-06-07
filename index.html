@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist Documents Contractant – NAREVA HSE v2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Barlow+Condensed:wght@300;500;700;900&family=Barlow:wght@300;400;500&display=swap');
+
+  :root {
+    --navy: #0D1B2A;
+    --blue: #1B3A5C;
+    --accent: #005DAA;
+    --light-accent: #0078D4;
+    --gold: #C8922A;
+    --light: #F4F6F9;
+    --mid: #DDE3EC;
+    --text: #1A2332;
+    --muted: #5A6A7E;
+    --green: #1E7E4A;
+    --red: #C0392B;
+    --orange: #E67E22;
+    --quote-bg: #FFFBF2;
+    --quote-border: #C8922A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: white; font-size: 11px; }
+    .no-print { display: none !important; }
+    header, .section-header, .sig-box .sig-role { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .quote-block { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .section { page-break-inside: avoid; }
+    table { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 24px 36px 18px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .logo-area h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.9rem; letter-spacing: 3px; }
+  .logo-area .sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--gold); letter-spacing: 2px; margin-top: 3px; }
+  .doc-meta { text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: rgba(255,255,255,0.5); line-height: 1.9; }
+  .doc-meta strong { color: var(--gold); }
+  .header-bottom { display: flex; align-items: center; gap: 14px; }
+  .header-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; color: rgba(255,255,255,0.9); flex: 1; }
+  .ref-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; background: var(--gold); color: var(--navy); padding: 3px 9px; font-weight: 600; letter-spacing: 1px; }
+
+  /* VERSION BADGE */
+  .version-note {
+    margin: 14px 36px 0;
+    background: #FFF3CD;
+    border-left: 4px solid var(--gold);
+    padding: 9px 14px;
+    font-size: 0.78rem;
+    color: #7A5A00;
+  }
+
+  /* IDENTITY */
+  .identity-block {
+    background: white; border: 1px solid var(--mid); border-left: 4px solid var(--accent);
+    margin: 14px 36px; padding: 16px 20px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .identity-field label { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); display: block; margin-bottom: 3px; }
+  .identity-field .field-line { border-bottom: 1.5px solid var(--mid); min-height: 24px; font-size: 0.85rem; font-weight: 500; padding-bottom: 2px; }
+
+  /* INSTRUCTIONS */
+  .instructions { margin: 0 36px 14px; background: #EBF3FB; border-left: 4px solid var(--light-accent); padding: 10px 16px; font-size: 0.78rem; color: var(--blue); line-height: 1.6; }
+  .instructions strong { color: var(--accent); }
+
+  /* LEGEND */
+  .legend { margin: 0 36px 12px; display: flex; gap: 20px; align-items: center; padding: 8px 14px; background: white; border: 1px solid var(--mid); font-size: 0.72rem; flex-wrap: wrap; }
+  .legend-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-right: 6px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+
+  /* SUMMARY */
+  .summary-bar { margin: 0 36px 10px; display: flex; border: 1px solid var(--mid); overflow: hidden; }
+  .summary-item { flex: 1; padding: 7px 12px; background: white; border-right: 1px solid var(--mid); display: flex; flex-direction: column; gap: 2px; }
+  .summary-item:last-child { border-right: none; }
+  .summary-item .s-label { font-family: 'IBM Plex Mono', monospace; color: var(--muted); font-size: 0.57rem; text-transform: uppercase; letter-spacing: 1px; }
+  .summary-item .s-count { font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; font-weight: 600; color: var(--navy); }
+  .summary-item.req .s-count { color: var(--red); }
+  .summary-item.rec .s-count { color: var(--orange); }
+
+  /* SECTION */
+  .section { margin: 0 36px 20px; }
+  .section-header { background: var(--navy); color: white; padding: 8px 16px; display: flex; align-items: center; gap: 10px; }
+  .section-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; font-weight: 600; background: var(--gold); color: var(--navy); padding: 2px 7px; letter-spacing: 1px; }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 1.5px; text-transform: uppercase; }
+  .section-count { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: rgba(255,255,255,0.45); }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; background: white; border: 1px solid var(--mid); border-top: none; }
+  table thead { background: var(--blue); color: white; }
+  table thead th { padding: 7px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; text-align: left; border-right: 1px solid rgba(255,255,255,0.1); }
+  table thead th:last-child { border-right: none; }
+  table tbody tr { border-bottom: 1px solid var(--mid); }
+  table tbody tr:hover { background: #F0F5FB; }
+  table tbody tr:nth-child(even) { background: #FAFBFD; }
+  table tbody tr:nth-child(even):hover { background: #F0F5FB; }
+  table tbody td { padding: 8px 10px; vertical-align: top; border-right: 1px solid var(--mid); line-height: 1.45; }
+  table tbody td:last-child { border-right: none; }
+
+  .cb-cell { text-align: center; width: 38px; vertical-align: middle !important; }
+  .cb { width: 15px; height: 15px; border: 2px solid var(--accent); display: inline-block; cursor: pointer; flex-shrink: 0; }
+
+  .doc-name { font-weight: 500; color: var(--text); line-height: 1.4; }
+  .doc-ref { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
+
+  .badge { display: inline-block; padding: 2px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.8px; border-radius: 2px; white-space: nowrap; }
+  .badge-req  { background: #FDECEC; color: var(--red); border: 1px solid #F5C6C6; }
+  .badge-rec  { background: #FEF4E4; color: var(--orange); border: 1px solid #FADBA0; }
+  .badge-opt  { background: #E8F5EF; color: var(--green); border: 1px solid #A8D8BB; }
+
+  .timing { font-family: 'IBM Plex Mono', monospace; font-size: 0.64rem; color: var(--muted); white-space: nowrap; }
+  .timing.urgent { color: var(--red); font-weight: 600; }
+  .timing.normal { color: var(--accent); }
+
+  /* QUOTE BLOCK — la grande nouveauté */
+  .quote-block {
+    margin-top: 6px;
+    background: var(--quote-bg);
+    border-left: 3px solid var(--quote-border);
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    color: #5A4A1A;
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .quote-block .page-ref {
+    display: inline-block;
+    margin-left: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    font-style: normal;
+    font-weight: 600;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 1px 5px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .remarks { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+  .ref-para { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; color: var(--accent); font-weight: 600; }
+
+  /* SIG */
+  .sig-block { margin: 0 36px 28px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .sig-box { border: 1px solid var(--mid); background: white; padding: 12px 14px; }
+  .sig-box .sig-role { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 5px; border-bottom: 1px solid var(--mid); padding-bottom: 5px; }
+  .sig-box .sig-name { min-height: 20px; border-bottom: 1px solid var(--mid); margin-bottom: 7px; }
+  .sig-box .sig-date { font-size: 0.72rem; color: var(--muted); }
+  .sig-box .sig-sign { min-height: 36px; }
+
+  footer { background: var(--navy); color: rgba(255,255,255,0.4); text-align: center; padding: 10px 36px; font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 1px; border-top: 3px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
+  footer span { color: var(--gold); }
+
+  .print-btn { position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: white; border: 2px solid var(--gold); padding: 9px 20px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; z-index: 999; }
+  .print-btn:hover { background: var(--gold); color: var(--navy); }
+
+  /* col widths */
+  .col-check { width: 38px; }
+  .col-doc   { width: 28%; }
+  .col-stat  { width: 10%; }
+  .col-time  { width: 13%; }
+  .col-quote { width: 35%; }
+  .col-obs   { width: 14%; }
+</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-area">
+      <h1>NAREVA</h1>
+      <div class="sub">GROUPE · DIRECTION HSE</div>
+    </div>
+    <div class="doc-meta">
+      <div>Réf. : <strong>PR.HSE.05 – V01</strong></div>
+      <div>Date doc. : <strong>16/02/2025</strong></div>
+      <div>Version checklist : <strong>V2 – Complète</strong></div>
+      <div>Usage : <strong>Interne – Chantier</strong></div>
+    </div>
+  </div>
+  <div class="header-bottom">
+    <div class="header-title">CHECKLIST DOCUMENTS EXIGÉS AU CONTRACTANT — DÉMARRAGE DE PROJET · VERSION COMPLÈTE AVEC RÉFÉRENCES</div>
+    <div class="ref-badge">FORM-HSE-DC-02</div>
+  </div>
+</header>
+
+<div class="version-note">
+  <strong>V2 — Améliorations :</strong> Ajout des documents manquants (registre premiers soins, système de management HSE certifié, procédure SOR, FDS…) + colonne <strong>« Extrait de la Wathiqa »</strong> avec citation exacte et numéro de page pour chaque exigence.
+</div>
+
+<div class="identity-block">
+  <div class="identity-field"><label>Projet / Chantier</label><div class="field-line"></div></div>
+  <div class="identity-field"><label>Nom du Contractant</label><div class="field-line"></div></div>
+  <div class="identity-field"><label>Responsable site Contractant</label><div class="field-line"></div></div>
+  <div class="identity-field"><label>HSE Contractant</label><div class="field-line"></div></div>
+  <div class="identity-field"><label>Site Manager NAREVA</label><div class="field-line"></div></div>
+  <div class="identity-field"><label>Date de vérification</label><div class="field-line"></div></div>
+</div>
+
+<div class="instructions">
+  <strong>MODE D'EMPLOI :</strong> Cocher chaque ligne dès réception et validation du document. La colonne <em>« Extrait de la Wathiqa »</em> contient la citation exacte du texte PR.HSE.05 avec le numéro de page. Tout document <span class="badge badge-req">OBLIGATOIRE</span> non fourni bloque l'autorisation de démarrage.
+</div>
+
+<div class="legend">
+  <span class="legend-title">Légende :</span>
+  <div class="legend-item"><span class="badge badge-req">OBLIGATOIRE</span> Bloquant — aucune dérogation</div>
+  <div class="legend-item"><span class="badge badge-rec">REQUIS</span> Selon seuils (effectif / montant)</div>
+  <div class="legend-item"><span class="badge badge-opt">CONDITIONNEL</span> Selon nature des travaux</div>
+  <div class="legend-item" style="margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:0.62rem; color:var(--muted);">
+    📄 = Citation exacte PR.HSE.05 &nbsp;|&nbsp; <span style="background:var(--gold);color:var(--navy);padding:1px 5px;font-size:0.6rem;font-weight:600;">P.XX</span> = Page
+  </div>
+</div>
+
+<div class="summary-bar">
+  <div class="summary-item req"><span class="s-label">OBLIGATOIRES</span><span class="s-count">26</span></div>
+  <div class="summary-item rec"><span class="s-label">REQUIS</span><span class="s-count">9</span></div>
+  <div class="summary-item"><span class="s-label">CONDITIONNELS</span><span class="s-count">8</span></div>
+  <div class="summary-item"><span class="s-label">TOTAL</span><span class="s-count">43</span></div>
+</div>
+
+
+<!-- ═══ SECTION 1 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">Plan HSE & Système de Management</div>
+    <div class="section-count">9 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan HSE Définitif — signé par les 5 parties</div>
+          <div class="doc-ref">CP + Site Manager + HSE Nareva + Responsable Contractant + HSE Contractant</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">≥ 60 jours avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Ce plan doit parvenir au groupe pour approbation <strong>au moins 60 jours</strong> avant le début prévu des travaux. »
+            <span class="page-ref">P. 18</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « Aucune installation et aucune intervention ne peuvent se dérouler sans un Plan HSE validé par : Le CP, Le Site Manager (Nareva), Responsable site du Sous-traitant, HSE Site ou Projet (Nareva), HSE du Contractant. »
+            <span class="page-ref">P. 19</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.4</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Système de Management HSE du Contractant</div>
+          <div class="doc-ref">Certifié ISO 14001 et/ou ISO 45001 (recommandé)</div>
+        </td>
+        <td><span class="badge badge-rec">REQUIS</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Tout Contractant engagé pour travailler ou fournir des services pour le compte du groupe Nareva doit disposer de son propre Système de Gestion HSE dont les exigences peuvent être équivalentes ou supérieures, tout en restant compatibles et alignées avec celles du groupe Nareva. »
+            <span class="page-ref">P. 16</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « Il est recommandé que le Système de Gestion HSE du Contractant, ou une partie de celui-ci, soit certifié selon une norme internationale reconnue, telle que l'ISO 14 001 pour la gestion environnementale et l'ISO 45 001 pour la Santé et la Sécurité au travail. »
+            <span class="page-ref">P. 16</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.2</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Politique HSE du Contractant</div>
+          <div class="doc-ref">Signée par le Top Management</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « La Politique HSE doit être signée par le Top management du Contractant. Le Contractant doit fournir au groupe, sur demande, des exemplaires de sa politique et de ses procédures HSE. »
+            <span class="page-ref">P. 21</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.8</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Organigramme du Contractant et Sous-traitants</div>
+          <div class="doc-ref">Avec liens hiérarchiques et fonctionnels HSE</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit définir, documenter et communiquer, à l'aide notamment de diagrammes organisationnels, les rôles et responsabilités de son personnel ainsi que de celui de ses Sous-traitants, depuis les managers jusqu'à la supervision sur site. »
+            <span class="page-ref">P. 23</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.9.2</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">CV + justificatifs Manager HSE Contractant</div>
+          <div class="doc-ref">Bac+5 · 7 ans HSE · 3 ans construction — soumis pour approbation</div>
+        </td>
+        <td><span class="badge badge-rec">REQUIS</span></td>
+        <td><span class="timing urgent">≥ 30 jours avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Le manager HSE doit avoir un diplôme de Bac+5 ou équivalent. Il doit avoir au minimum 7 ans d'expérience dans le domaine de HSE, dont 3 ans dans le domaine de construction. »
+            <span class="page-ref">P. 22</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « L'équipe HSE du Contractant et du Sous-traitant doit être soumise au moins 30 jours avant le début de la construction / projet pour l'approbation du maitre d'ouvrage. »
+            <span class="page-ref">P. 23</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.9.2</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">CV + justificatifs Superviseurs HSE Contractant</div>
+          <div class="doc-ref">Bac+2 min. · 5 ans expérience · 1 superviseur/20 employés min.</div>
+        </td>
+        <td><span class="badge badge-rec">REQUIS</span></td>
+        <td><span class="timing urgent">≥ 30 jours avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Un superviseur HSE doit être dédié à 100 % aux fonctions HSE pour chaque équipe du Contractant ou d'un Sous-traitant comptant 20 employés ou plus. Le deuxième superviseur est donc nommé à partir du 51e employé. »
+            <span class="page-ref">P. 23</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.9.2</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste nominative du personnel (Contractant + Sous-traitants)</div>
+          <div class="doc-ref">Noms, prénoms, CIN, CNSS</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant est tenu de communiquer au préalable une liste avec les noms et numéros CIN, CNSS de tous les membres de son personnel et de celui de ses Sous-traitants réalisant des travaux sur site dans le cadre de la commande. »
+            <span class="page-ref">P. 62</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.25</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste des Sous-traitants déclarés avec détail des activités</div>
+          <div class="doc-ref">Tous niveaux de sous-traitance — autorisation écrite du groupe requise</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant peut sous-traiter des services spécialisés à condition d'avoir notifié préalablement le groupe du choix des Sous-traitants et d'avoir obtenu son autorisation écrite et expresse. »
+            <span class="page-ref">P. 58</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « Le donneur d'ordre se réserve le droit de refuser tout Sous-traitant qui n'a pas été déclaré dans le Plan HSE initial signé au début du projet. »
+            <span class="page-ref">P. 58</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.32</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de gestion des situations d'urgence</div>
+          <div class="doc-ref">Incendie, déversement, accident grave, séisme, morsure serpent/scorpion…</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit disposer d'une procédure documentée de gestion des situations d'urgence, couvrant tous les scénarios possibles tels que les incendies, les déversements de produits chimiques, les Accidents graves, et toute autre situation à risque pouvant survenir sur le site. »
+            <span class="page-ref">P. 63</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.27</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 2 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">Aptitude Médicale & Qualifications du Personnel</div>
+    <div class="section-count">6 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Certificats médicaux d'aptitude — tout le personnel</div>
+          <div class="doc-ref">Validité 12 mois — mention travaux à risque (hauteur, espace confiné, conduite engins…)</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant accès au site</span></td>
+        <td>
+          <div class="quote-block">
+            « Un certificat médical attestant de l'aptitude médicale des employés doit être communiqué au début du projet par le Contractant pour chacun de ses employés […] Le certificat médical a une validité de 12 mois. Le certificat doit mentionner si l'employé est autorisé à faire des interventions à risque (Travail en hauteur, Travailler dans un Espace Confiné, conduire un Engin…) »
+            <span class="page-ref">P. 28</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.13</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Certificats de formation & habilitations du personnel</div>
+          <div class="doc-ref">Électrique, échafaudage, espace confiné, PEMP, levage, soudage, hauteur, GWO, dynamitage, ATEX…</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant mobilisation</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit faire parvenir les habilitations et les preuves de formation aux équipes HSE avant toute mobilisation du personnel concerné. Le Contractant est tenu de garder sur site l'ensemble des documentations archivées qu'il doit communiquer au client chaque fois que ceci lui est exigé. »
+            <span class="page-ref">P. 28-29</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.14</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Politique dépistage drogues & alcool</div>
+          <div class="doc-ref">Procédure documentée — tests avant présentation sur projet</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Chaque Sous-traitant doit documenter et mettre en œuvre une politique et des normes de dépistage des drogues et de l'alcool avant l'embauche pour s'assurer que les employés sont testés avant de se présenter sur le projet. »
+            <span class="page-ref">P. 28</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.13</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste des Sauveteurs-Secouristes du Travail (SST)</div>
+          <div class="doc-ref">Min. 1 SST / 10 travailleurs ou par front de travail dangereux — affichage obligatoire</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Des sauveteurs, Secouristes au travail doivent être désignés et clairement mentionnés dans le Plan HSE. Cette équipe doit être formée et compétente en matière d'apport de premiers secours. Le nombre du personnel de secourisme doit être au moins 1 membre du personnel pour chaque tranche de 10 travailleurs ou pour chaque zone / front de travail où seront effectués des travaux dangereux. »
+            <span class="page-ref">P. 23</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « Un affichage des listes des Sauveteurs, Secouristes au travail doit être disponible dans les principaux lieux de travail. »
+            <span class="page-ref">P. 23</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.9.2</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Support de formation d'induction HSE — validé par le Groupe</div>
+          <div class="doc-ref">Avec système de vérification du score des participants</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant 1er accès personnel au site</span></td>
+        <td>
+          <div class="quote-block">
+            « Le support de formation d'induction doit être validé par le groupe. Le Contractant doit mettre en place un système de vérification de la réussite des participants aux sessions d'induction. Les participants n'ayant pas eu un score satisfaisant doivent refaire la formation d'induction jusqu'à l'obtention du score minimal requis. »
+            <span class="page-ref">P. 19-20</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.5</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des participants aux sessions d'induction HSE</div>
+          <div class="doc-ref">Tenu à jour — noms, dates, scores de chaque employé inducté</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">En continu dès le 1er jour</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit tenir un registre de tous les employés ayant participé aux sessions d'induction HSE. »
+            <span class="page-ref">P. 20</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.5</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 3 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">Procédures HSE Opérationnelles</div>
+    <div class="section-count">8 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste des procédures HSE applicables — approuvées par le Groupe</div>
+          <div class="doc-ref">Toutes les procédures que le Contractant prévoit d'appliquer</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Sous-traitant doit présenter au groupe avant le démarrage du projet, l'ensemble des procédures HSE qu'il prévoit d'appliquer dans le cadre de sa prestation. L'approbation de ces procédures par le groupe est obligatoire avant de pouvoir démarrer les travaux. »
+            <span class="page-ref">P. 29</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.15</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Procédure de gestion des EPI</div>
+          <div class="doc-ref">Normes EN 397, S3, EN 166, EN 20471 cl.2/3, CE 388 — fréquence de dotation</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit mettre en place et communiquer au groupe une procédure de gestion des EPI. Cette procédure doit mentionner les EPI et les normes à respecter pour chaque équipement de protection. »
+            <span class="page-ref">P. 29</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.16</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Procédure LOTO — Consignation des énergies dangereuses</div>
+          <div class="doc-ref">Lock Out / Tag Out — séparation, condamnation, signalisation, vérification, dissipation</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant (ou Sous-traitant) est tenu de mettre en place des procédures rigoureuses pour le contrôle des énergies dangereuses, également connu sous le nom de 'Lock Out Tag Out' (LOTO) […] Toutes les sources d'énergie présentes au niveau des machines ou des équipements doivent être identifiées de manière exhaustive. »
+            <span class="page-ref">P. 32</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.3</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Procédure travail en hauteur</div>
+          <div class="doc-ref">≥ 1,80 m — harnais, échafaudages, PEMP, PIR, lignes de vie + plan sauvetage PEMP</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Toute intervention relevant de la notion de travail en Hauteur (distance du sol supérieure ou égale à 1m80 ou si le risque associé est identifié comme tel par l'analyse de risque) doit faire objet d'un permis de travail dûment signé et doit être mené sous supervision (durée de validité 24h maximum). »
+            <span class="page-ref">P. 33</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.4</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Procédure travail en espace confiné</div>
+          <div class="doc-ref">Mode opératoire + essais atmosphériques + plan d'urgence spécifique + surveillance</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Un mode opératoire doit être établi clarifiant l'ensembles des étapes de préparation de l'Espace confiné avant de délivrer tout permis d'intervention dans un espace confiné. Les détecteurs de gaz doivent faire l'objet d'étalonnage tous les 6 mois. »
+            <span class="page-ref">P. 39</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.5</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de gestion des déchets</div>
+          <div class="doc-ref">Collecte, tri, stockage, filières agréées, bordereaux de suivi (BSD), traçabilité</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Chaque Contractant est responsable de mettre en place un plan de gestion de déchets. […] Le Contractant doit assurer la traçabilité des déchets via les bordereaux de suivi de déchets. »
+            <span class="page-ref">P. 47</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.17</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de gestion des produits chimiques + FDS</div>
+          <div class="doc-ref">FDS de chaque produit · matrice de compatibilité · bacs de rétention · kit déversement</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Les FDS doivent être facilement disponibles dans les zones de stockage et de manipulation des produits chimiques. La matrice de compatibilité chimique doit être clairement affichée dans les zones de stockage des produits chimiques. »
+            <span class="page-ref">P. 45</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « Un kit de déversement doit être disponible près du lieu de stockage des produits chimiques. »
+            <span class="page-ref">P. 45</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.12</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Procédure travail de nuit (si applicable)</div>
+          <div class="doc-ref">Après 18h00 / avant 6h00 — évaluation risques + liste personnel autorisé + HSE mobilisés</div>
+        </td>
+        <td><span class="badge badge-opt">CONDITIONNEL</span></td>
+        <td><span class="timing normal">≥ 1 semaine avant</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant principal ainsi que les Sous-traitants doivent soumettre une procédure de travail de nuit au moins une semaine avant le début des opérations, en vue de sa validation par le groupe. »
+            <span class="page-ref">P. 50</span>
+          </div>
+          <div class="quote-block" style="margin-top:4px">
+            « Aucun travail nocturne ne peut être entrepris sans l'approbation officielle du groupe. »
+            <span class="page-ref">P. 50</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.22</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 4 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">Équipements, Engins & Véhicules</div>
+    <div class="section-count">7 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste des engins et véhicules de chantier déclarés</div>
+          <div class="doc-ref">Grues, nacelles, chariots, compacteurs, véhicules légers — avec fiches techniques</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « Seuls les véhicules et engins de Chantier préalablement déclarés lors de la réunion d'ouverture du Chantier ou lors d'une mise à jour ultérieure, et ayant reçu une autorisation spécifique, sont autorisés à entrer sur le Chantier ou le site. »
+            <span class="page-ref">P. 54</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.27.4</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Certificats de contrôle réglementaire des engins de levage</div>
+          <div class="doc-ref">Organisme agréé reconnu — mention « sans réserve » obligatoire</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant accès site</span></td>
+        <td>
+          <div class="quote-block">
+            « Aucun équipement sans certificat de contrôle délivré par un organisme agréé et reconnu ne sera autorisé pour accéder au site, notamment les Grues, Chariots élévateurs, Engins de levage. Ce certificat doit clairement indiquer que l'équipement peut être maintenu en service sans aucune réserve. »
+            <span class="page-ref">P. 46</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.16</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Check-lists de vérification périodique des engins</div>
+          <div class="doc-ref">Mécanique, électrique, sécurité, freinage, levage, niveaux d'huile, usure</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">En continu sur chantier</span></td>
+        <td>
+          <div class="quote-block">
+            « Tout Engin de Chantier utilisé sur le site doit être accompagné d'une check-list de vérification périodique de son état. Cette check-list doit inclure des éléments essentiels pour assurer que l'engin est en bon état de fonctionnement, et qu'il respecte toutes les normes de sécurité requises. »
+            <span class="page-ref">P. 55</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.27.4</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste outillage électroportatif + registre marquage couleur trimestriel</div>
+          <div class="doc-ref">Jan-Mars / Avr-Juin / Juil-Sep / Oct-Déc — étiquette par Personne Compétente</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Un système de codage par couleur doit être mis en place par le Contractant et ses Sous-traitants pour assurer que les équipements et outils sont inspectés régulièrement et de manière formelle. En général, tous les équipements et outils doivent être inspectés par une Personne Compétente relevant du Contractant/Sous-traitant tous les trois mois. »
+            <span class="page-ref">P. 44</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.11</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de circulation et de stationnement</div>
+          <div class="doc-ref">Zones piétons / engins séparées — vitesse max 30 km/h — marche arrière au parking</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Les engins de Chantier doivent circuler exclusivement dans les zones désignées et à des vitesses appropriées (ne dépassant pas les 30Km/h). […] Les voitures doivent être garées en marche arrière pour garantir une vue optimale au moment de quitter le parking. »
+            <span class="page-ref">P. 54 & 62</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.26</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des échelles, escabeaux et PIR</div>
+          <div class="doc-ref">Matricule, date dernier contrôle, code couleur, emplacement — contrôle /3 mois</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Dès mobilisation</span></td>
+        <td>
+          <div class="quote-block">
+            « Un registre listant l'ensemble des échelles / escabeaux doit être mis en place avec les dernières dates de contrôles et l'emplacement de stockage. Les échelles / PIR / Escabeaux doivent être contrôlés au moins 1 fois par 3 mois par un personnel formé. »
+            <span class="page-ref">P. 34-35</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.4.3</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Dossiers techniques des échafaudages + preuves formation monteurs</div>
+          <div class="doc-ref">Par entreprise spécialisée — vérification quotidienne pendant utilisation</div>
+        </td>
+        <td><span class="badge badge-opt">CONDITIONNEL</span></td>
+        <td><span class="timing normal">Avant montage</span></td>
+        <td>
+          <div class="quote-block">
+            « Tout échafaudage doit être accompagné par son dossier technique. Le montage des échafaudages doit être réalisé par un Sous-traitant spécialisé ou par un personnel qualifié. Les preuves de formation des équipes chargées du montage doivent être communiqués au préalable au maitre d'ouvrage. »
+            <span class="page-ref">P. 36</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.4.5</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 5 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">Médecine du Travail, Premiers Secours & Incendie</div>
+    <div class="section-count">6 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Accord avec hôpital local pour prise en charge accidents du travail</div>
+          <div class="doc-ref">Document signé — coordonnées établissement partenaire</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant est tenu de contacter et de conclure des accords avec les hôpitaux locaux pour traiter les Accidents de travail et fournir une assistance médicale d'urgence. »
+            <span class="page-ref">P. 56</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.28</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan d'implantation infirmerie + liste personnel médical</div>
+          <div class="doc-ref">Médecin et/ou infirmier qualifié — ambulance mobilisable en permanence</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant et ses Sous-traitants sont responsables de fournir un service médical permanent sur le site, comprenant la présence continue d'un médecin et/ou d'un infirmier qualifié pendant tous les shifts de travail. Le Contractant doit assurer la disponibilité d'un transport d'urgence entièrement équipé, tel qu'une ambulance, mobilisable en permanence sur le site et pendant tous les shifts de travail. »
+            <span class="page-ref">P. 55-56</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.28</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des premiers soins administrés sur site</div>
+          <div class="doc-ref">Envoyé aux équipes HSE chaque fin de semaine — copie au client en fin de projet</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">En continu — hebdomadaire</span></td>
+        <td>
+          <div class="quote-block">
+            « A la fin de chaque semaine, le service médical doit envoyer aux équipes HSE l'historique des premiers soins administrés sur site. Une copie du registre des premiers soins doit être communiquée au client à la fin du projet. »
+            <span class="page-ref">P. 56</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.28</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Contenu des trousses de premiers secours — conformité vérifiée</div>
+          <div class="doc-ref">Guide, gants, thermomètre, ciseaux, compresses, sparadrap, bandes, poche de froid, coussin hémostatique, sérum physiologique, sachets de sucre…</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage</span></td>
+        <td>
+          <div class="quote-block">
+            « Les trousses de premiers secours au site de travail doivent contenir, au moins : Un guide de premiers soins ; Des gants jetables et un masque de bouche-à-bouche ; Un thermomètre ; Des ciseaux, une pince à écharde et des épingles de sûreté ; Des compresses stériles […] Un coussin hémostatique d'urgence et des mèches hémostatiques […] Du sérum physiologique stérile ; Des sachets de sucre (en cas de baisse de glucose). »
+            <span class="page-ref">P. 56-57</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.28</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de déploiement des extincteurs et moyens anti-incendie</div>
+          <div class="doc-ref">Par zone et type de risque — extincteur à 2 m max des travaux à chaud</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant démarrage opérations à risque feu</span></td>
+        <td>
+          <div class="quote-block">
+            « Les Contractants sont tenus de préparer et de soumettre un plan de déploiement des extincteurs avant le démarrage des opérations à risque de feu ou d'explosion. […] Un extincteur adapté doit être disponible à moins de 2 mètres chaque fois où des travaux à chaud sont prévus. »
+            <span class="page-ref">P. 41 & 48</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.19 & §2.17.7</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Programme des exercices de simulation d'urgence</div>
+          <div class="doc-ref">Minimum 1 exercice tous les 3 mois — documenté + plan d'action corrective</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Planifié dès début projet</span></td>
+        <td>
+          <div class="quote-block">
+            « Des exercices de simulation doivent être organisés par le Contractant au moins une fois tous les trois mois. Ces exercices doivent impliquer l'ensemble du personnel et couvrir différents types de scénarios d'urgence. Les résultats de ces exercices doivent être documentés, analysés, et suivis d'actions correctives si nécessaire. »
+            <span class="page-ref">P. 63</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.27</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 6 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">Analyse des Risques, Permis de Travail & Opérations Spéciales</div>
+    <div class="section-count">5 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Analyse des risques HSE détaillée par phase de travaux + mode opératoire</div>
+          <div class="doc-ref">Avec mesures de prévention — soumis ≥ 14 jours avant chaque intervention</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">≥ 14 jours avant intervention</span></td>
+        <td>
+          <div class="quote-block">
+            « Une analyse des risques détaillée et un mode opératoire de l'intervention doivent être préparés et soumis à l'approbation des équipes HSE du maitre d'ouvrage au moins 14 jours avant le début des interventions. »
+            <span class="page-ref">P. 27</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.12</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Liste tâches routinières (sans permis) + liste chargés de travaux habilités à signer les permis</div>
+          <div class="doc-ref">Validée à la réunion d'ouverture — permis valable 24h max</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit déterminer la liste des tâches routinières pour lesquels un permis de travail n'est pas exigé. Cette liste doit être formalisée et validée lors de la réunion d'ouverture du Chantier / projet. Le Contractant doit définir et formaliser la liste des chargés de travaux autorisés à signer les permis de travail. »
+            <span class="page-ref">P. 30-31</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.1</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de levage pour opérations non courantes</div>
+          <div class="doc-ref">Charges > 75% capacité brute = levage critique — approuvé par équipe HSE</div>
+        </td>
+        <td><span class="badge badge-opt">CONDITIONNEL</span></td>
+        <td><span class="timing normal">Avant chaque levage critique</span></td>
+        <td>
+          <div class="quote-block">
+            « Les opérations de manutention non courantes doivent être accompagnées par un plan de levage approuvé par le donneur d'ordre (par l'équipe HSE). Les charges dépassant 75% de la capacité brute de la configuration de la grue nécessaire pour effectuer le levage sont considérées comme des levages critiques. »
+            <span class="page-ref">P. 41 & 42</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.8</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Analyse de risques spécifique zones ATEX</div>
+          <div class="doc-ref">Réalisée conjointement avec le site / donneur d'ordre — personnel habilité</div>
+        </td>
+        <td><span class="badge badge-opt">CONDITIONNEL</span></td>
+        <td><span class="timing normal">Avant toute intervention ATEX</span></td>
+        <td>
+          <div class="quote-block">
+            « Une analyse de risque doit être réalisée conjointement avec le site / donneur d'ordre en cas d'intervention dans une zone ATEX. L'application de mesures de prévention appropriées (utilisation de chaussures et de vêtements de travail antistatiques, utilisation d'appareils électriques avec degré de protection ATEX) […] sont obligatoires. »
+            <span class="page-ref">P. 46</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.15</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Certification excavations > 6 m + conception ingénierie</div>
+          <div class="doc-ref">Blindage ou talutage obligatoire dès 1,2 m — barrières périmètre obligatoires</div>
+        </td>
+        <td><span class="badge badge-opt">CONDITIONNEL</span></td>
+        <td><span class="timing normal">Avant début fouilles profondes</span></td>
+        <td>
+          <div class="quote-block">
+            « La certification et la conception d'ingénierie sont nécessaires pour les fouilles plus profondes que 6 m. Les fouilles plus profondes que 1,2 m nécessitent un talutage, un blindage ou des retranchements. Si cela n'est pas possible, une structure de blindage approuvée par un ingénieur doit être installée. »
+            <span class="page-ref">P. 40</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.6</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 7 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title">Reporting HSE, Suivi de Performance & Communication</div>
+    <div class="section-count">5 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Système de reporting HSE mensuel (template KPI S&S + Environnement)</div>
+          <div class="doc-ref">Avant le 4 de chaque mois — spécifique au projet objet du contrat</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avant le 4 de chaque mois</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit soumettre un rapport mensuel de performance HSE au groupe, et ce avant le 4 de chaque mois. Ce rapport mensuel doit spécifiquement rendre compte de la performance HSE pour le projet objet du Contrat uniquement. »
+            <span class="page-ref">P. 59</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.18</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Programme d'audits et d'inspections HSE internes</div>
+          <div class="doc-ref">Calendrier formalisé — enregistrements conservés — actions correctives tracées</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Dès démarrage projet</span></td>
+        <td>
+          <div class="quote-block">
+            « Le Contractant doit disposer d'un processus et d'un programme formalisés appropriés pour réaliser ses propres Inspections, audits et examens de routine formels et informels. Les enregistrements de ces Inspections, audits et examens doivent être conservés. »
+            <span class="page-ref">P. 59-60</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.19</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Formulaire Safety Observation Report (SOR)</div>
+          <div class="doc-ref">2 SOR / semaine / membre de l'encadrement — analyse des tendances mensuelle</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">En continu</span></td>
+        <td>
+          <div class="quote-block">
+            « L'ensemble du personnel de l'encadrement et de ses Sous-traitants sont tenus de réaliser régulièrement des Safety Observation Reports (SOR) dans le cadre de leurs fonctions sur le site. Chaque membre de l'encadrement est tenu de réaliser deux (2) SOR par semaine. »
+            <span class="page-ref">P. 57</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.30</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Procédure de déclaration et investigation des incidents</div>
+          <div class="doc-ref">Rapport définitif sous 5 jours — notification groupe ≤ 24h — liste personnes à notifier</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Avec Plan HSE</span></td>
+        <td>
+          <div class="quote-block">
+            « Les enquêtes et le rapport définitif doivent être complétés et soumis au groupe dans un délai maximum de 5 jours après l'Accident. La liste des personnes à notifier en cas d'incident doit figurer dans le Plan HSE du projet. Cette liste doit inclure également les fonctions au niveau du groupe à informer en cas d'incident dans un délai ne dépassant pas 24h. »
+            <span class="page-ref">P. 47-48</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.18</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des réunions HSE (toolbox meetings, réunions mensuelles)</div>
+          <div class="doc-ref">Date, lieu, signatures participants, sujets abordés — archivage obligatoire</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">En continu</span></td>
+        <td>
+          <div class="quote-block">
+            « Un registre de ces réunions doit être tenu, incluant la date, le lieu, les noms/signatures des participants, ainsi que les sujets abordés. Le Manager HSE doit conserver la documentation desdites réunions. »
+            <span class="page-ref">P. 57</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.29</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ═══ SECTION 8 ═══ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title">Organisation du Chantier & Vie de Base</div>
+    <div class="section-count">7 documents</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th class="col-check">✓</th>
+        <th class="col-doc">Document requis</th>
+        <th class="col-stat">Statut</th>
+        <th class="col-time">Délai</th>
+        <th class="col-quote">Extrait de la Wathiqa (PR.HSE.05)</th>
+        <th class="col-obs">§ Référence</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan de masse du site et plan d'implantation du chantier</div>
+          <div class="doc-ref">Accès, clôtures, zones stockage, parkings, signalisation, infirmerie, points rassemblement</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « Dans le cas des Chantiers, le Contractant est tenu de mettre en place une clôture efficace autour du Chantier de construction. Cette clôture doit être constituée de barrières suffisamment robustes et hautes pour empêcher toute entrée non autorisée au niveau de la zone. »
+            <span class="page-ref">P. 52</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.27.1</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Plan d'implantation sanitaires, vestiaires et réfectoire</div>
+          <div class="doc-ref">Ratio hommes : 1/20 · Ratio femmes : 2/20 · Eau potable min. 3 L/pers/jour</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant accueil du personnel</span></td>
+        <td>
+          <div class="quote-block">
+            « L'employeur doit fournir à son personnel une quantité minimale d'eau potable de 3 litres d'eau par personne et par jour. […] Un cabinet d'aisance et un urinoir pour 20 hommes. […] Deux cabinets d'aisance pour 20 femmes. »
+            <span class="page-ref">P. 60-61</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.23 & §2.24</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre de contrôle d'accès + procédure badge nominatif</div>
+          <div class="doc-ref">Badge employé avec date de validité · badge visiteur ≤ 1 jour · demande ≥ 48h à l'avance</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">Avant toute entrée personnel</span></td>
+        <td>
+          <div class="quote-block">
+            « Tout employé du Sous-traitant doit porter un badge d'identification permettant de connaitre son entreprise, son nom et prénom. Le badge doit porter une date de validité. […] Les demandes d'accès pour tout visiteur ou employé au site doivent être envoyées par e-mail à l'équipe HSE au moins 48 heures à l'avance. »
+            <span class="page-ref">P. 52-53</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.27.1</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des bons d'entrée / sortie du matériel</div>
+          <div class="doc-ref">Signé par les équipes HSE — copies archivées HSE + équipe sûreté</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Dès 1ère livraison matériel</span></td>
+        <td>
+          <div class="quote-block">
+            « L'entrée / sortie de tout matériel se fait accompagné d'un bon d'entrée / sortie signé par les équipes HSE. Des copies tous les bons d'entrée et sortie doit être archivée par les équipes HSE et une autre par l'équipe sureté. »
+            <span class="page-ref">P. 53</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.27.2</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des EPI — contrôles et remplacements</div>
+          <div class="doc-ref">État, date de remise, usure — remplacement systématique si endommagé</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">En continu</span></td>
+        <td>
+          <div class="quote-block">
+            « Les équipements et les EPI utilisés pour le travail en hauteur (harnais, Lignes de vie, points d'ancrage…) doivent faire l'objet de contrôles périodiques, lesquels doivent être consignés dans un registre dédié. Tout équipement défectueux ou présentant des signes d'usure ou de détérioration ne doit pas être utilisé, doit être marqué comme non conforme, et retiré des zones de travail. »
+            <span class="page-ref">P. 37</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.4.6</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Registre des déchets — suivi quantités par catégorie</div>
+          <div class="doc-ref">Dangereux / non dangereux / valorisés — tenu en zone de stockage</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing normal">Dès génération déchets</span></td>
+        <td>
+          <div class="quote-block">
+            « Un registre doit être tenu au niveau des magasin de stockage avec le suivi des quantités disponibles pour chaque produit chimique. […] Les enregistrements relatifs à la gestion et au transport des déchets doivent être conservés pendant toute la durée de vie du projet. »
+            <span class="page-ref">P. 45 & 47</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.17.12 & §2.17.17</div></td>
+      </tr>
+      <tr>
+        <td class="cb-cell"><div class="cb"></div></td>
+        <td>
+          <div class="doc-name">Autorisation de démarrage signée — check-list de vérification jointe</div>
+          <div class="doc-ref">Signée par CP, Site Manager, HSE Nareva, Responsable Contractant, HSE Contractant</div>
+        </td>
+        <td><span class="badge badge-req">OBLIGATOIRE</span></td>
+        <td><span class="timing urgent">À l'issue de la réunion d'ouverture</span></td>
+        <td>
+          <div class="quote-block">
+            « Aucune activité du Contractant et de ses Sous-traitants ne peut démarrer sans avoir au préalable validé l'ensemble des documents par le CP, le site manager, le HSE du projet ou du site et le CP du Contractant et du Sous-traitant. Cette validation se matérialise par une réunion de démarrage et la signature d'une autorisation de démarrage du projet. »
+            <span class="page-ref">P. 21</span>
+          </div>
+        </td>
+        <td><div class="ref-para">§2.6</div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- SIGNATURE -->
+<div class="sig-block">
+  <div class="sig-box">
+    <div class="sig-role">HSE Manager NAREVA / Site Manager</div>
+    <div class="sig-name"></div>
+    <div class="sig-date">Date : ___________________</div>
+    <div class="sig-sign"></div>
+    <div class="sig-date">Signature :</div>
+  </div>
+  <div class="sig-box">
+    <div class="sig-role">Responsable HSE Contractant</div>
+    <div class="sig-name"></div>
+    <div class="sig-date">Date : ___________________</div>
+    <div class="sig-sign"></div>
+    <div class="sig-date">Signature :</div>
+  </div>
+  <div class="sig-box">
+    <div class="sig-role">Décision — Résultat de la vérification</div>
+    <div style="margin-top:10px; display:flex; gap:14px; align-items:center;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;cursor:pointer;">
+        <div class="cb" style="border-color:#1E7E4A"></div>
+        <span style="color:#1E7E4A;font-weight:600;">AUTORISÉ À DÉMARRER</span>
+      </label>
+    </div>
+    <div style="margin-top:10px; display:flex; gap:14px; align-items:center;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;cursor:pointer;">
+        <div class="cb" style="border-color:#C0392B"></div>
+        <span style="color:#C0392B;font-weight:600;">DÉMARRAGE BLOQUÉ</span>
+      </label>
+    </div>
+    <div style="margin-top:8px;font-size:0.7rem;color:var(--muted)">Documents manquants :</div>
+    <div style="border-bottom:1px solid var(--mid);min-height:18px;margin-top:3px"></div>
+    <div style="border-bottom:1px solid var(--mid);min-height:18px;margin-top:5px"></div>
+    <div style="border-bottom:1px solid var(--mid);min-height:18px;margin-top:5px"></div>
+  </div>
+</div>
+
+<footer>
+  <div>NAREVA GROUP · HSE DEPARTMENT · FORM-HSE-DC-02 · V2</div>
+  <div>Basé exclusivement sur <span>PR.HSE.05 – V01 – 16/02/2025</span></div>
+  <div>Usage : <span>Interne – Démarrage Chantier</span></div>
+</footer>
+
+<button class="print-btn no-print" onclick="window.print()">⬛ Imprimer / PDF</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
